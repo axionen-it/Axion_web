@@ -3,17 +3,19 @@ import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import { LanguageProvider, useLanguage } from './components/LanguageContext';
 import { CONTENT } from './constants';
 import { Icons } from './components/Icons';
+const logoWhiteUrl = new URL('./dist/Logo_White.svg', import.meta.url).href;
+const logoBlackUrl = new URL('./dist/Logo_Black.svg', import.meta.url).href;
 
 // --- Sub Components ---
 
 const Logo = ({ variant = 'white' }: { variant?: 'white' | 'black' }) => {
   const [imgOk, setImgOk] = useState(true);
-  const src = '/Logo_white.svg';
+  const src = variant === 'black' ? logoBlackUrl : logoWhiteUrl;
   if (!imgOk) {
     return (
       <div className="flex items-center gap-3">
         <div className="relative w-10 h-10 flex items-center justify-center">
-          <div className="absolute inset-0 bg-axion-blue rounded-lg transform -skew-x-6"></div>
+          <div className={`absolute inset-0 ${variant === 'black' ? 'bg-axion-dark' : 'bg-axion-blue'} rounded-lg transform -skew-x-6`}></div>
           <span className="relative text-white font-bold text-2xl font-sans z-10">A</span>
         </div>
         <div className="flex flex-col leading-none">
@@ -24,7 +26,7 @@ const Logo = ({ variant = 'white' }: { variant?: 'white' | 'black' }) => {
     );
   }
   return (
-    <img src={src} onError={() => setImgOk(false)} alt="Axion Logo" className={`h-8 md:h-10 w-auto ${variant === 'black' ? 'invert' : ''}`} />
+    <img src={src} onError={() => setImgOk(false)} alt="Axion Logo" className="h-8 md:h-10 w-auto" />
   );
 };
 
